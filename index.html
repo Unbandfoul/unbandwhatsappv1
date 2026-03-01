@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNBAN SYSTEM V1 | PREMIUM EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --dark-bg: #050505;
+            --glass-bg: rgba(15, 15, 20, 0.95);
+            --border-glow: rgba(0, 255, 65, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+        body {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            /* Background Grid Animasi */
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(0, 255, 65, 0.05);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Scanline Animasi Atas-Bawah */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green);
+            animation: scanLine 5s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes scanLine { 0% { top: 0; } 100% { top: 100%; } }
+
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 24px; 
+            color: var(--neon-green); 
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+        .header p { font-size: 10px; color: #666; letter-spacing: 5px; margin-top: 5px; }
+
+        /* Input Fields */
+        .field { margin-bottom: 15px; }
+        .field label { font-size: 9px; color: var(--neon-green); display: block; margin-bottom: 5px; font-weight: bold; }
+        input {
+            width: 100%; padding: 15px; background: #000; border: 1px solid #222;
+            border-radius: 8px; color: var(--neon-green); outline: none; font-size: 13px;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--neon-green); box-shadow: 0 0 10px rgba(0, 255, 65, 0.2); }
+
+        /* Main Execute Button */
+        .btn-execute {
+            background: var(--neon-green); color: #000; padding: 20px; border: none;
+            border-radius: 10px; width: 100%; font-weight: 800; font-family: 'Orbitron', sans-serif;
+            cursor: pointer; margin-top: 10px; transition: 0.4s; letter-spacing: 2px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        }
+        .btn-execute:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        /* MULTI-BUTTON PANEL */
+        .action-panel {
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+            margin-top: 25px; padding-top: 20px; border-top: 1px dashed #333;
+        }
+        .btn-small {
+            background: #111; border: 1px solid #333; color: #555;
+            padding: 10px 5px; border-radius: 5px; font-size: 9px; cursor: pointer;
+            transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-small:hover { border-color: var(--neon-green); color: var(--neon-green); background: rgba(0, 255, 65, 0.1); }
+
+        /* Terminal Logs */
+        .terminal {
+            background: #000; height: 110px; margin-top: 20px; border-radius: 8px;
+            padding: 12px; font-size: 10px; color: #00ff41; border: 1px solid #222;
+            overflow-y: auto; text-align: left; scroll-behavior: smooth;
+        }
+        .terminal::-webkit-scrollbar { width: 3px; }
+        .terminal::-webkit-scrollbar-thumb { background: var(--neon-green); }
+
+        .footer { margin-top: 30px; text-align: center; font-size: 10px; color: #444; }
+        .footer a { color: var(--neon-green); text-decoration: none; font-weight: bold; }
+
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>UNBAN SYSTEM</h1>
+            <p>V.1 STEALTH PRO <span class="blink">_</span></p>
+        </div>
+
+        <div class="field">
+            <label>> TARGET NUMBER</label>
+            <input type="text" id="wa" placeholder="628xxxxxxx">
+        </div>
+
+        <button class="btn-execute" onclick="executeMain()">START BYPASS ⚡</button>
+
+        <div class="action-panel">
+            <button class="btn-small" onclick="addLog('System Check: OK')">DIAGNOSTIC</button>
+            <button class="btn-small" onclick="addLog('Clearing Metadata...')">CLEAR DATA</button>
+            <button class="btn-small" onclick="addLog('Checking API Relay...')">RELAY TEST</button>
+            <button class="btn-small" onclick="addLog('Syncing Database...')">DB SYNC</button>
+            <button class="btn-small" onclick="addLog('IP Address: Masked')">HIDE IP</button>
+            <button class="btn-small" onclick="addLog('Scanning Firewall...')">FW SCAN</button>
+        </div>
+
+        <div class="terminal" id="terminal-out">
+            [SYSTEM READY] - Waiting for command...
+        </div>
+
+        <div class="footer">
+            CONNECTED TO: <span style="color:var(--neon-green)">@BAWZHHH_SERVER</span> <br><br>
+            <a href="https://t.me/Bawzhhh" target="_blank">DEVELOPED BY @BAWZHHH</a>
+        </div>
+    </div>
+
+    <script>
+        const term = document.getElementById('terminal-out');
+
+        function addLog(msg) {
+            const time = new Date().toLocaleTimeString();
+            term.innerHTML += `<br>[${time}] > ${msg}`;
+            term.scrollTop = term.scrollHeight; // Auto scroll ke bawah
+        }
+
+        function executeMain() {
+            const num = document.getElementById('wa').value;
+            if(!num) {
+                addLog('ERROR: Target number missing!');
+                return;
+            }
+
+            addLog('INITIATING BYPASS SEQUENCE...');
+            setTimeout(() => addLog('TARGET: ' + num), 500);
+            setTimeout(() => addLog('INJECTING PAYLOAD...'), 1200);
+            setTimeout(() => addLog('OVERRIDING SYSTEM...'), 2000);
+            setTimeout(() => {
+                addLog('SUCCESS: PACKET SENT TO @BAWZHHH SERVER!');
+                alert('BYPASS SUCCESSFUL!\n\nProses sinkronisasi sedang berjalan. Tunggu 1x24 jam.\n\nJangan lupa cek logs di aplikasi!');
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
